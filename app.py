@@ -1,4 +1,4 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, send_from_directory, abort
 import time
 import board
 import busio
@@ -72,6 +72,14 @@ anemometer_reader = AnemometerReader()
 @app.route('/')
 def home():
     return render_template('index.html')  # index.html sayfasini dondurur
+
+# --- SEO / izleme dosyalari (robots.txt, sitemap.xml, llms.txt, ga.js) ---
+# Statik yayinda bu dosyalar templates/ klasorunden sunulur; Flask ile calisirken de ayni yerden verilir
+@app.route('/<name>')
+def static_root_files(name):
+    if name not in ('robots.txt', 'sitemap.xml', 'llms.txt', 'ga.js'):
+        abort(404)
+    return send_from_directory(app.template_folder, name)
 
 # --- Hava Durumu API (/api/weather) ---
 # Hava durumu verilerini saglayan API

@@ -1,0 +1,18 @@
+# Raspberry Pi Weather Station Dashboard
+
+> Dashboard of a personal weather station built on a Raspberry Pi: a Flask app reads physical sensors and shows temperature, humidity, pressure, altitude, wind speed, wind direction and rain status.
+
+URL: https://weather-station.dogukanparlak.com/
+Author: Doğukan Parlak (https://dogukanparlak.com). Source code: https://github.com/dogukannparlak/Weather-Station
+
+## What it is
+
+- Hardware: Raspberry Pi 4, DHT22 (temperature, humidity), BMP280 (pressure, altitude over I2C), ADS1115 ADC with an anemometer and a potentiometer wind vane, and a digital rain sensor on GPIO.
+- Software: Flask app (`app.py`) with a dashboard at `/` that polls `GET /api/weather` every 5 seconds. The JSON has pressure (atm), altitude (m), temp_dht (C), humidity (%), wind_speed (km/h), wind_direction (North/East/South/West), rain_status and update_time (UTC+3).
+- No external weather or forecast API is used; values come from the local sensors.
+
+## Limits
+
+- This is a hobby project, not a forecast service or a production IoT platform. Wind direction is coarse (four points) and readings are uncalibrated.
+- The page at this address is a static copy of the dashboard; at the time of writing `/api/weather` there returns the HTML page instead of JSON, so live readings appear only when the Flask app runs on the Pi itself.
+- The page needs JavaScript. The interface is in English.
