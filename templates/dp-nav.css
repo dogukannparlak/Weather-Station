@@ -82,13 +82,13 @@ html[data-theme="light"] .dpn {
 /* Sitenin kendi sayfaları: masaüstünde çubukta */
 .dpn-right { display: flex; align-items: center; gap: 16px; flex: none; }
 .dpn-nav { display: flex; align-items: center; gap: 8px; }
-.dpn .dpn-nav a {
+.dpn .dpn-nav a, .dpn .dpn-nav button {
   display: flex; align-items: center; padding: 8px 16px; min-height: 42px;
-  font-size: 1rem; font-weight: 500; color: var(--dpn-text); text-decoration: none; white-space: nowrap;
+  font-weight: 500; font-size: 1rem; line-height: 1.2; font-family: inherit; color: var(--dpn-text); text-decoration: none; white-space: nowrap; cursor: pointer;
   background: none; border: 1px solid transparent; border-radius: 10px; box-shadow: none; transform: none;
   transition: background-color var(--dpn-ease), border-color var(--dpn-ease);
 }
-@media (hover: hover) { .dpn .dpn-nav a:hover { background: var(--dpn-strong); border-color: var(--dpn-border-hover); } }
+@media (hover: hover) { .dpn .dpn-nav a:hover, .dpn .dpn-nav button:hover { background: var(--dpn-strong); border-color: var(--dpn-border-hover); } }
 .dpn .dpn-nav a[aria-current="page"] { background: var(--dpn-row); border-color: var(--dpn-icon-border); }
 .dpn .dpn-links.dpn-mobile-only, .dpn .dpn-sep.dpn-mobile-only { display: none; }
 
@@ -108,7 +108,7 @@ html[data-theme="light"] .dpn {
 .dpn .dpn-links { display: flex; flex-direction: column; align-items: stretch; gap: 2px; }
 .dpn .dpn-links a, .dpn .dpn-links button {
   display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px;
-  font: 500 0.95rem/1.2 inherit; font-family: inherit; color: var(--dpn-text); text-decoration: none; text-align: center;
+  font-weight: 500; font-size: 0.95rem; line-height: 1.2; font-family: inherit; color: var(--dpn-text); text-decoration: none; text-align: center;
   background: transparent; border: 0; border-radius: 10px; cursor: pointer;
   transition: background-color var(--dpn-ease);
 }
@@ -131,7 +131,7 @@ html[data-theme="light"] .dpn {
 .dpn .dpn-tools .theme-toggle, .dpn .dpn-tools .language-switch, .dpn .dpn-tools .lang-btn {
   display: inline-flex; align-items: center; justify-content: center; width: 56px; min-width: 56px; height: 44px;
   margin: 0; padding: 0; border: 0; border-radius: 11px; box-shadow: none; transform: none;
-  font: 600 0.85rem/1 inherit; font-family: inherit; letter-spacing: 0; text-decoration: none; text-transform: none;
+  font-weight: 600; font-size: 0.85rem; line-height: 1; font-family: inherit; letter-spacing: 0; text-decoration: none; text-transform: none;
   color: var(--dpn-text); background: transparent; cursor: pointer;
   transition: background-color var(--dpn-ease);
 }

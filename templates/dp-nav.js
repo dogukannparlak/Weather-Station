@@ -2,7 +2,7 @@
    Kullanım: <div class="dpn" data-brand="Ad" data-brand-en="Name" ...></div> + dp-nav.css + bu dosya (div'den hemen sonra).
    Öznitelikler: data-brand, data-brand-en, data-home (varsayılan "./"), data-pages='[["href","TR","EN"],...]',
    data-repo, data-lang-mode="link" (tr/en sayfa çifti) | "button" (#lang-btn'i sayfa betiği yönetir),
-   data-back (geri düğmesi #backBtn), data-info (menüde #infoBtn). Tema düğmesini sayfa betiği yönetir (.theme-toggle / #theme-btn).
+   data-back (geri düğmesi #backBtn), data-info ("Nasıl kullanılır?" düğmesi: masaüstünde çubukta, mobilde menüde; [data-info-btn]). Tema düğmesini sayfa betiği yönetir (.theme-toggle / #theme-btn).
    Dil <html lang>'dan okunur ve değişince metinler güncellenir. */
 (function () {
   var P = {
@@ -44,20 +44,20 @@
     if (el.hasAttribute('data-back')) h += '<button type="button" class="dpn-back" id="backBtn" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button>';
     h += '<a class="dpn-brand" href="' + esc(el.getAttribute('data-home') || './') + '"></a></div><div class="dpn-right">';
     // Sitenin kendi sayfaları: masaüstünde çubukta, mobilde menüde
-    if (pages.length) {
+    var info = el.hasAttribute('data-info');
+    if (pages.length || info) {
       h += '<div class="dpn-nav" role="navigation">';
       pages.forEach(function (p, i) { h += '<a data-page="' + i + '" href="' + esc(p[0]) + '"></a>'; });
+      if (info) h += '<button type="button" data-info-btn></button>';
       h += '</div>';
     }
     h += '<button type="button" class="dpn-burger" id="menu-btn" aria-expanded="false" aria-controls="dpn-menu"><i></i><i></i><i></i></button></div></div>' +
       '<div class="dpn-menu" id="dpn-menu" hidden>';
-    if (pages.length) {
+    if (pages.length || info) {
       h += '<div class="dpn-links dpn-mobile-only">';
       pages.forEach(function (p, i) { h += '<a data-page="' + i + '" href="' + esc(p[0]) + '"></a>'; });
+      if (info) h += '<button type="button" data-info-btn></button>';
       h += '</div><div class="dpn-sep dpn-mobile-only" role="separator"></div>';
-    }
-    if (el.hasAttribute('data-info')) {
-      h += '<div class="dpn-links"><button type="button" id="infoBtn"></button></div><div class="dpn-sep" role="separator"></div>';
     }
     h += '<div class="dpn-links" data-part="site">' +
       ['home', 'about', 'projects', 'contact', 'links'].map(function (k) { return '<a data-k="' + k + '" target="_blank" rel="noopener noreferrer"></a>'; }).join('') +
@@ -93,7 +93,7 @@
       else if (k === 'links') a.href = t.linksUrl;
       else if (k !== 'source') a.href = t.base + k;
     });
-    var info = el.querySelector('#infoBtn'); if (info) info.textContent = t.info;
+    el.querySelectorAll('[data-info-btn]').forEach(function (b) { b.textContent = t.info; });
     var back = el.querySelector('#backBtn'); if (back) back.setAttribute('aria-label', t.back);
     var th = el.querySelector('#theme-btn'); th.setAttribute('aria-label', t.theme);
     var lk = el.querySelector('#lang-link');
@@ -127,7 +127,7 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
     window.addEventListener('resize', function () { if (!menu.hidden) place(); });
     // Sayfa içi bir menü satırına (sayfa ya da düğme) basınca menü kapanır; yeni sekmede açılan bağlantılarda da
-    menu.querySelectorAll('.dpn-links a, #infoBtn').forEach(function (n) { n.addEventListener('click', function () { set(false); }); });
+    menu.querySelectorAll('.dpn-links a, [data-info-btn]').forEach(function (n) { n.addEventListener('click', function () { set(false); }); });
   }
 
   function init() {
