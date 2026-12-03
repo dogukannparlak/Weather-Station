@@ -90,7 +90,8 @@ a { color: var(--accent); text-underline-offset: 3px; }
 }
 .tool:hover { background: var(--surface-hover); border-color: var(--border-hover); }
 
-/* ===== Hamburger menü (her ekranda) ===== */
+/* ===== Hamburger menü (her ekranda; Portfolio menüsüyle aynı düzen) ===== */
+.burger { padding: 0; border-radius: 50%; }
 .burger span { display: grid; place-items: center; width: 18px; height: 14px; }
 .burger i { grid-area: 1 / 1; display: block; width: 18px; height: 2px; border-radius: 2px; background: currentColor; transition: transform var(--ease), opacity var(--ease); }
 .burger i:nth-child(1) { transform: translateY(-6px); }
@@ -99,13 +100,21 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .burger[aria-expanded="true"] i:nth-child(2) { opacity: 0; }
 .burger[aria-expanded="true"] i:nth-child(3) { transform: rotate(-45deg); }
 .menu {
-  position: absolute; right: max(var(--space-3), calc((100% - 1200px) / 2 + var(--space-3))); top: calc(100% + 8px); min-width: 220px;
-  display: flex; flex-direction: column; padding: 6px;
-  background: var(--menu-bg); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+  position: absolute; right: max(var(--space-3), calc((100% - 1200px) / 2 + var(--space-3))); top: calc(100% + 8px);
+  width: min(280px, calc(100vw - 2 * var(--space-3)));
+  display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px;
+  background: var(--menu-bg); border: 1px solid var(--border); border-radius: 22px; box-shadow: var(--shadow);
 }
 .menu[hidden] { display: none; }
-.menu a { color: var(--text); text-decoration: none; font-weight: 500; padding: 0.7rem 0.9rem; border-radius: 12px; min-height: 44px; display: flex; align-items: center; }
-.menu a:hover, .menu a:focus-visible { background: var(--surface-hover); }
+.menu-links { display: flex; flex-direction: column; align-items: stretch; width: 100%; }
+.menu-links a { color: var(--text); text-decoration: none; font-weight: 500; font-size: 1.05rem; text-align: center; padding: 0.65rem 0.9rem; border-radius: 12px; min-height: 44px; }
+.menu-links a:hover, .menu-links a:focus-visible { background: var(--surface-hover); }
+.menu-sep { width: 100%; height: 1px; background: var(--border); }
+.menu-social { display: flex; gap: 12px; justify-content: center; }
+.menu-social a { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--text); background: var(--surface); border: 1px solid var(--border); transition: background-color var(--ease), border-color var(--ease), transform var(--ease); }
+@media (hover: hover) { .menu-social a:hover { background: var(--surface-hover); border-color: var(--border-hover); transform: translateY(-2px); } }
+.menu-tools { display: flex; gap: 8px; padding: 6px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
+.menu-tools .tool { border-radius: 12px; min-width: 52px; }
 
 /* ===== Kartlar ===== */
 .container {
@@ -125,10 +134,8 @@ a { color: var(--accent); text-underline-offset: 3px; }
   position: relative; overflow: hidden;
   transition: transform var(--ease), border-color var(--ease), background-color var(--ease);
 }
-/* Hover'da üstte ince renk şeridi + kart yükselir (eski panelden geri getirildi) */
-.card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, var(--accent), #60a5fa); opacity: 0; transition: opacity 0.3s ease; }
+/* Hover'da kart yükselir */
 .card:hover { transform: translateY(-5px); border-color: var(--border-hover); background: var(--surface-hover); }
-.card:hover::before { opacity: 1; }
 .icon { font-size: 2.25rem; margin-bottom: var(--space-2); line-height: 1.2; }
 .label { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-2); margin-bottom: 0.25rem; }
 .data { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; color: var(--accent); font-variant-numeric: tabular-nums; }
