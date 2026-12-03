@@ -1,0 +1,7 @@
+/* Kart imleç ışığı: gradyan yasağının Doğukan'ın onayladığı istisnası (web-sitesi skill). */
+.dp-spot{position:relative}
+.dp-spot-glow{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
+  background:radial-gradient(300px circle at var(--mouse-x,50%) var(--mouse-y,50%),var(--dp-spot,rgba(255,255,255,.07)),transparent 60%);
+  transition:opacity .3s ease}
+.dp-spot:hover>.dp-spot-glow{opacity:1}
+@media (prefers-reduced-motion:reduce){.dp-spot-glow{display:none}}

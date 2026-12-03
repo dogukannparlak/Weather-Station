@@ -78,7 +78,8 @@ def home():
 # Statik yayinda bu dosyalar templates/ klasorunden sunulur; Flask ile calisirken de ayni yerden verilir
 @app.route('/<name>')
 def static_root_files(name):
-    if name not in ('robots.txt', 'sitemap.xml', 'llms.txt', 'ga.js', 'style.css', 'app.js', 'theme-init.js'):
+    if name not in ('robots.txt', 'sitemap.xml', 'llms.txt', 'ga.js', 'style.css', 'app.js', 'theme-init.js',
+                    'dp-footer.css', 'dp-footer.js', 'dp-spotlight.css', 'dp-spotlight.js'):
         abort(404)
     return send_from_directory(app.template_folder, name)
 

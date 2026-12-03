@@ -50,6 +50,8 @@
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
     <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/dp-footer.css">
+    <link rel="stylesheet" href="/dp-spotlight.css">
 </head>
 <body>
 <header class="header">
@@ -108,9 +110,10 @@
 </div>
 </main>
 
-<footer>
-    <p><span data-i18n-html="footer"></span> <a href="https://github.com/dogukannparlak/Weather-Station" rel="noopener noreferrer" data-i18n="source">Kaynak kod</a> · <a href="https://dogukanparlak.com" rel="noopener noreferrer">Doğukan Parlak</a></p>
-</footer>
+<p class="site-note"><span data-i18n-html="footer"></span></p>
+<footer class="dp-footer" data-repo="https://github.com/dogukannparlak/Weather-Station">&copy; 2026 Doğukan Parlak</footer>
+<script src="/dp-footer.js" defer></script>
+<script src="/dp-spotlight.js" data-spot=".card" defer></script>
 
 <script src="/app.js"></script>
 </body>

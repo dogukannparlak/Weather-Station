@@ -1,0 +1,31 @@
+/* Ortak footer (dogukanparlak.com siteleri). Site kendi token'larını bu değişkenlere bağlar:
+   --dp-fg (ana metin), --dp-mut (ikincil), --dp-dim (soluk), --dp-glass, --dp-glass-hover, --dp-line, --dp-line-hover */
+.dp-footer{--_fg:var(--dp-fg,#f5f5f7);--_mut:var(--dp-mut,rgba(245,245,247,.72));--_dim:var(--dp-dim,rgba(245,245,247,.5));
+  --_glass:var(--dp-glass,rgba(255,255,255,.04));--_glass-h:var(--dp-glass-hover,rgba(255,255,255,.12));
+  --_line:var(--dp-line,rgba(255,255,255,.1));--_line-h:var(--dp-line-hover,rgba(255,255,255,.2));
+  border-top:1px solid var(--_line);padding:32px 0 calc(20px + env(safe-area-inset-bottom));margin-top:48px;
+  font-family:inherit;color:var(--_mut);container-type:inline-size}
+.dp-footer-in{max-width:1200px;margin:0 auto;padding:0 20px}
+.dp-footer-main{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:32px;padding:8px 0 24px}
+.dp-footer-brand p{margin:0;font-size:.9rem;color:var(--_dim)}
+.dp-footer-brand .dp-footer-name{font-size:1.1rem;font-weight:600;color:var(--_fg);margin-bottom:4px;letter-spacing:-.02em}
+.dp-footer-links{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center}
+.dp-footer-links a{color:var(--_mut);text-decoration:none;font-size:.9rem;font-weight:500;display:inline-flex;align-items:center;min-height:44px;padding:0 4px;transition:color .15s ease}
+.dp-footer-links a:hover,.dp-footer-links a:focus-visible{color:var(--_fg);text-decoration:underline;text-underline-offset:4px}
+.dp-footer-social{display:flex;gap:8px;justify-content:flex-end;flex-wrap:nowrap}
+.dp-footer-social a,.dp-footer-top{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;
+  border-radius:12px;background:var(--_glass);border:1px solid var(--_line);color:var(--_dim);text-decoration:none;
+  cursor:pointer;transition:color .15s ease,background .15s ease,border-color .15s ease,transform .15s ease}
+.dp-footer-social a svg{width:18px;height:18px}
+@media (hover:hover){
+  .dp-footer-social a:hover,.dp-footer-top:hover{color:var(--_fg);background:var(--_glass-h);border-color:var(--_line-h);transform:translateY(-2px)}
+}
+.dp-footer-social a:focus-visible,.dp-footer-top:focus-visible,.dp-footer-links a:focus-visible{outline:2px solid var(--_fg);outline-offset:2px}
+.dp-footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:20px;border-top:1px solid var(--_line)}
+.dp-footer-bottom p{margin:0;font-size:.85rem;color:var(--_dim)}
+@container (max-width:900px){
+  .dp-footer-main{grid-template-columns:1fr;gap:20px;text-align:center}
+  .dp-footer-social{justify-content:center;flex-wrap:wrap}
+  .dp-footer-bottom{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){.dp-footer *{transition:none!important}.dp-footer-social a:hover,.dp-footer-top:hover{transform:none}}

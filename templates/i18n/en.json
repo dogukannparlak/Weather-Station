@@ -14,7 +14,11 @@
   "langLabel": "Türkçeye geç",
   "langShort": "TR",
   "footer": "Personal Raspberry Pi weather station: DHT22 (temperature, humidity), BMP280 (pressure, altitude), ADS1115 with anemometer and wind vane (wind), rain sensor. The dashboard refreshes every 5 seconds from <code>/api/weather</code>; this page needs JavaScript.",
-  "source": "Source code",
   "by": "by",
-  "dirs": { "North": "North", "South": "South", "East": "East", "West": "West" }
+  "dirs": {
+    "North": "North",
+    "South": "South",
+    "East": "East",
+    "West": "West"
+  }
 }
