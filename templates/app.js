@@ -9,13 +9,27 @@ async function loadLang(lang) {
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = T[el.dataset.i18n]; });
   document.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = T[el.dataset.i18nHtml]; });
+  document.querySelectorAll('[data-i18n-aria]').forEach((el) => { el.setAttribute('aria-label', T[el.dataset.i18nAria]); });
+  document.querySelectorAll('[data-href-en]').forEach((el) => {
+    if (!el.dataset.hrefTr) el.dataset.hrefTr = el.getAttribute('href');
+    el.setAttribute('href', lang === 'en' ? el.dataset.hrefEn : el.dataset.hrefTr);
+  });
   $('lang-btn').textContent = T.langShort;
   $('lang-btn').setAttribute('aria-label', T.langLabel);
   $('theme-btn').setAttribute('aria-label', T.themeLabel);
   if (last) render(last);
 }
 
+function setupMenu() {
+  const btn = $('menu-btn'), menu = $('menu');
+  const set = (open) => { menu.hidden = !open; btn.setAttribute('aria-expanded', String(open)); if (T) btn.setAttribute('aria-label', open ? T.menuClose : T.menuOpen); };
+  btn.addEventListener('click', (e) => { e.stopPropagation(); set(menu.hidden); if (!menu.hidden) menu.querySelector('a').focus(); });
+  document.addEventListener('click', (e) => { if (!menu.hidden && !menu.contains(e.target)) set(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
+}
+
 function setupControls() {
+  setupMenu();
   $('theme-btn').addEventListener('click', () => {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = next;

@@ -22,6 +22,7 @@
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
   --blur: blur(20px) saturate(170%);
   --focus: #0066cc;
+  --menu-bg: #ffffff;
   /* ortak footer ve kart ışığı */
   --dp-fg: var(--text); --dp-mut: var(--text-2); --dp-dim: var(--text-2); --dp-line: var(--border); --dp-line-hover: var(--border-hover);
   --dp-glass: var(--surface); --dp-glass-hover: var(--surface-hover); --dp-spot: rgba(0, 0, 0, 0.04);
@@ -48,6 +49,7 @@
   --accent: #2997ff;
   --shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
   --focus: #2997ff;
+  --menu-bg: #1c1c1e;
   --dp-spot: rgba(255, 255, 255, 0.07);
 }
 
@@ -87,6 +89,23 @@ a { color: var(--accent); text-underline-offset: 3px; }
   cursor: pointer; transition: background-color var(--ease), border-color var(--ease);
 }
 .tool:hover { background: var(--surface-hover); border-color: var(--border-hover); }
+
+/* ===== Hamburger menü (her ekranda) ===== */
+.burger span { display: grid; place-items: center; width: 18px; height: 14px; }
+.burger i { grid-area: 1 / 1; display: block; width: 18px; height: 2px; border-radius: 2px; background: currentColor; transition: transform var(--ease), opacity var(--ease); }
+.burger i:nth-child(1) { transform: translateY(-6px); }
+.burger i:nth-child(3) { transform: translateY(6px); }
+.burger[aria-expanded="true"] i:nth-child(1) { transform: rotate(45deg); }
+.burger[aria-expanded="true"] i:nth-child(2) { opacity: 0; }
+.burger[aria-expanded="true"] i:nth-child(3) { transform: rotate(-45deg); }
+.menu {
+  position: absolute; right: max(var(--space-3), calc((100% - 1200px) / 2 + var(--space-3))); top: calc(100% + 8px); min-width: 220px;
+  display: flex; flex-direction: column; padding: 6px;
+  background: var(--menu-bg); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.menu[hidden] { display: none; }
+.menu a { color: var(--text); text-decoration: none; font-weight: 500; padding: 0.7rem 0.9rem; border-radius: 12px; min-height: 44px; display: flex; align-items: center; }
+.menu a:hover, .menu a:focus-visible { background: var(--surface-hover); }
 
 /* ===== Kartlar ===== */
 .container {

@@ -20,5 +20,12 @@
     "South": "Güney",
     "East": "Doğu",
     "West": "Batı"
-  }
+  },
+  "menu": "Menü",
+  "menuOpen": "Menüyü aç",
+  "menuClose": "Menüyü kapat",
+  "mHome": "Ana site",
+  "mProjects": "Projeler",
+  "mLinks": "Tüm Bağlantılar",
+  "mSource": "Kaynak Kod"
 }

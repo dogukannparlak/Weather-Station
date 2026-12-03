@@ -20,5 +20,12 @@
     "South": "South",
     "East": "East",
     "West": "West"
-  }
+  },
+  "menu": "Menu",
+  "menuOpen": "Open menu",
+  "menuClose": "Close menu",
+  "mHome": "Main site",
+  "mProjects": "Projects",
+  "mLinks": "All Links",
+  "mSource": "Source Code"
 }

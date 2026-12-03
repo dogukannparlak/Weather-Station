@@ -60,8 +60,15 @@
         <div class="tools">
             <button type="button" class="tool" id="lang-btn" aria-label="Switch to English">EN</button>
             <button type="button" class="tool" id="theme-btn" aria-label="Temayı değiştir">☾</button>
+            <button type="button" class="tool burger" id="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menüyü aç" data-i18n-aria="menuOpen"><span aria-hidden="true"><i></i><i></i><i></i></span></button>
         </div>
     </div>
+    <nav class="menu" id="menu" hidden data-i18n-aria="menu" aria-label="Menü">
+        <a href="https://dogukanparlak.com" data-href-en="https://dogukanparlak.com/en/" data-i18n="mHome">Ana site</a>
+        <a href="https://dogukanparlak.com/projects" data-href-en="https://dogukanparlak.com/en/projects" data-i18n="mProjects">Projeler</a>
+        <a href="https://links.dogukanparlak.com" data-href-en="https://links.dogukanparlak.com/en/" data-i18n="mLinks">Tüm Bağlantılar</a>
+        <a href="https://github.com/dogukannparlak/Weather-Station" target="_blank" rel="noopener noreferrer" data-i18n="mSource">Kaynak Kod</a>
+    </nav>
 </header>
 
 <main>
