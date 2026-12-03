@@ -2,6 +2,7 @@
 const $ = (id) => document.getElementById(id);
 let T = null;          // seçili dilin metinleri
 let last = null;       // son gelen veri (dil değişince yeniden yazmak için)
+let demoOn = false;    // canlı veri yoksa örnek veri gösteriliyor
 
 async function loadLang(lang) {
   const res = await fetch(`/i18n/${lang}.json`);
@@ -9,27 +10,11 @@ async function loadLang(lang) {
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = T[el.dataset.i18n]; });
   document.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = T[el.dataset.i18nHtml]; });
-  document.querySelectorAll('[data-i18n-aria]').forEach((el) => { el.setAttribute('aria-label', T[el.dataset.i18nAria]); });
-  document.querySelectorAll('[data-href-en]').forEach((el) => {
-    if (!el.dataset.hrefTr) el.dataset.hrefTr = el.getAttribute('href');
-    el.setAttribute('href', lang === 'en' ? el.dataset.hrefEn : el.dataset.hrefTr);
-  });
-  $('lang-btn').textContent = T.langShort;
-  $('lang-btn').setAttribute('aria-label', T.langLabel);
-  $('theme-btn').setAttribute('aria-label', T.themeLabel);
+  if (demoOn) { showDemoNote(); last = { ...DEMO, update_time: T.demoTime }; }
   if (last) render(last);
 }
 
-function setupMenu() {
-  const btn = $('menu-btn'), menu = $('menu');
-  const set = (open) => { menu.hidden = !open; btn.setAttribute('aria-expanded', String(open)); if (T) btn.setAttribute('aria-label', open ? T.menuClose : T.menuOpen); };
-  btn.addEventListener('click', (e) => { e.stopPropagation(); menu.style.top = (document.querySelector('.header').getBoundingClientRect().bottom + 8) + 'px'; set(menu.hidden); if (!menu.hidden) menu.querySelector('a').focus(); });
-  document.addEventListener('click', (e) => { if (!menu.hidden && !menu.contains(e.target)) set(false); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
-}
-
 function setupControls() {
-  setupMenu();
   $('theme-btn').addEventListener('click', () => {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = next;
@@ -83,14 +68,33 @@ function updateIcons(data) {
   $('rain_icon').textContent = data.rain_status === 'Rain' ? '🌧️' : '☀️';
 }
 
+// Canlı veri yoksa (statik yayında API yok ya da Raspberry Pi kapalı) uydurma örnek değerler gösterilir ve açıkça belirtilir.
+const DEMO = { temp_dht: 22.4, pressure: 0.97, altitude: 842, humidity: 48, wind_speed: 14.6, wind_direction: 'West', rain_status: 'No Rain', update_time: null };
+
+function showDemoNote() {
+  const note = $('demo-note');
+  note.textContent = T.demoNote;
+  note.hidden = false;
+}
+
+function setDemo(on) {
+  demoOn = on;
+  if (!on) { $('demo-note').hidden = true; return; }
+  showDemoNote();
+  last = { ...DEMO, update_time: T.demoTime };
+  render(last);
+}
+
 async function fetchWeatherData() {
   try {
     const response = await fetch('/api/weather');
-    if (!response.ok || !(response.headers.get('content-type') || '').includes('json')) return; // statik yayında API yok
+    if (!response.ok || !(response.headers.get('content-type') || '').includes('json')) { setDemo(true); return; }
     last = await response.json();
+    setDemo(false);
     render(last);
   } catch (error) {
     console.warn('Weather data unavailable:', error.message);
+    setDemo(true);
   }
 }
 

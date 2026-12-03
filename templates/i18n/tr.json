@@ -10,9 +10,6 @@
   "rain": "Yağmur var",
   "noRain": "Yağmur yok",
   "lastUpdate": "Son güncelleme",
-  "themeLabel": "Temayı değiştir",
-  "langLabel": "Switch to English",
-  "langShort": "EN",
   "footer": "Kişisel Raspberry Pi hava istasyonu: DHT22 (sıcaklık, nem), BMP280 (basınç, yükseklik), ADS1115 ile anemometre ve rüzgâr gülü (rüzgâr), yağmur sensörü. Panel her 5 saniyede bir <code>/api/weather</code> adresinden yenilenir; sayfa JavaScript gerektirir.",
   "by": "yazan",
   "dirs": {
@@ -21,11 +18,6 @@
     "East": "Doğu",
     "West": "Batı"
   },
-  "menu": "Menü",
-  "menuOpen": "Menüyü aç",
-  "menuClose": "Menüyü kapat",
-  "mHome": "Ana site",
-  "mProjects": "Projeler",
-  "mLinks": "Tüm Bağlantılar",
-  "mSource": "Kaynak Kod"
+  "demoNote": "Örnek veri: Raspberry Pi'den canlı veri alınamadı, aşağıdaki değerler uydurmadır.",
+  "demoTime": "Örnek veri"
 }

@@ -10,9 +10,6 @@
   "rain": "Rain",
   "noRain": "No rain",
   "lastUpdate": "Last update",
-  "themeLabel": "Toggle theme",
-  "langLabel": "Türkçeye geç",
-  "langShort": "TR",
   "footer": "Personal Raspberry Pi weather station: DHT22 (temperature, humidity), BMP280 (pressure, altitude), ADS1115 with anemometer and wind vane (wind), rain sensor. The dashboard refreshes every 5 seconds from <code>/api/weather</code>; this page needs JavaScript.",
   "by": "by",
   "dirs": {
@@ -21,11 +18,6 @@
     "East": "East",
     "West": "West"
   },
-  "menu": "Menu",
-  "menuOpen": "Open menu",
-  "menuClose": "Close menu",
-  "mHome": "Main site",
-  "mProjects": "Projects",
-  "mLinks": "All Links",
-  "mSource": "Source Code"
+  "demoNote": "Sample data: no live data from the Raspberry Pi, the values below are made up.",
+  "demoTime": "Sample data"
 }
