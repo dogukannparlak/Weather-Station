@@ -79,6 +79,19 @@ html[data-theme="light"] .dpn {
 }
 .dpn .dpn-back svg { width: 20px; height: 20px; }
 
+/* Sitenin kendi sayfaları: masaüstünde çubukta */
+.dpn-right { display: flex; align-items: center; gap: 16px; flex: none; }
+.dpn-nav { display: flex; align-items: center; gap: 8px; }
+.dpn .dpn-nav a {
+  display: flex; align-items: center; padding: 8px 16px; min-height: 42px;
+  font-size: 1rem; font-weight: 500; color: var(--dpn-text); text-decoration: none; white-space: nowrap;
+  background: none; border: 1px solid transparent; border-radius: 10px; box-shadow: none; transform: none;
+  transition: background-color var(--dpn-ease), border-color var(--dpn-ease);
+}
+@media (hover: hover) { .dpn .dpn-nav a:hover { background: var(--dpn-strong); border-color: var(--dpn-border-hover); } }
+.dpn .dpn-nav a[aria-current="page"] { background: var(--dpn-row); border-color: var(--dpn-icon-border); }
+.dpn .dpn-links.dpn-mobile-only, .dpn .dpn-sep.dpn-mobile-only { display: none; }
+
 /* ===== Menü paneli (Portfolio mobil menüsüyle aynı) ===== */
 .dpn .dpn-menu {
   position: fixed; top: 100px; right: 12px; z-index: 1002;
@@ -131,6 +144,9 @@ html[data-theme="light"] .dpn .dpn-tools .theme-toggle .moon-icon { display: non
 .dpn .dpn-sr, .dpn-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 @media (max-width: 768px) {
+  .dpn-nav { display: none; }
+  .dpn .dpn-links.dpn-mobile-only { display: flex; }
+  .dpn .dpn-sep.dpn-mobile-only { display: block; }
   .dpn { padding: 10px 12px 0; border-bottom: 0; pointer-events: none; }
   .dpn::before { display: none; }
   .dpn-spacer { height: 90px; flex: none; }

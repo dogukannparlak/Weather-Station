@@ -42,14 +42,22 @@
     var linkMode = el.getAttribute('data-lang-mode') === 'link';
     var h = '<div class="dpn-bar"><div class="dpn-left">';
     if (el.hasAttribute('data-back')) h += '<button type="button" class="dpn-back" id="backBtn" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button>';
-    h += '<a class="dpn-brand" href="' + esc(el.getAttribute('data-home') || './') + '"></a></div>' +
-      '<button type="button" class="dpn-burger" id="menu-btn" aria-expanded="false" aria-controls="dpn-menu"><i></i><i></i><i></i></button></div>' +
-      '<div class="dpn-menu" id="dpn-menu" hidden>';
-    if (pages.length || el.hasAttribute('data-info')) {
-      h += '<div class="dpn-links" data-part="pages">';
+    h += '<a class="dpn-brand" href="' + esc(el.getAttribute('data-home') || './') + '"></a></div><div class="dpn-right">';
+    // Sitenin kendi sayfaları: masaüstünde çubukta, mobilde menüde
+    if (pages.length) {
+      h += '<div class="dpn-nav" role="navigation">';
       pages.forEach(function (p, i) { h += '<a data-page="' + i + '" href="' + esc(p[0]) + '"></a>'; });
-      if (el.hasAttribute('data-info')) h += '<button type="button" id="infoBtn" data-part="info"></button>';
-      h += '</div><div class="dpn-sep" role="separator"></div>';
+      h += '</div>';
+    }
+    h += '<button type="button" class="dpn-burger" id="menu-btn" aria-expanded="false" aria-controls="dpn-menu"><i></i><i></i><i></i></button></div></div>' +
+      '<div class="dpn-menu" id="dpn-menu" hidden>';
+    if (pages.length) {
+      h += '<div class="dpn-links dpn-mobile-only">';
+      pages.forEach(function (p, i) { h += '<a data-page="' + i + '" href="' + esc(p[0]) + '"></a>'; });
+      h += '</div><div class="dpn-sep dpn-mobile-only" role="separator"></div>';
+    }
+    if (el.hasAttribute('data-info')) {
+      h += '<div class="dpn-links"><button type="button" id="infoBtn"></button></div><div class="dpn-sep" role="separator"></div>';
     }
     h += '<div class="dpn-links" data-part="site">' +
       ['home', 'about', 'projects', 'contact', 'links'].map(function (k) { return '<a data-k="' + k + '" target="_blank" rel="noopener noreferrer"></a>'; }).join('') +
