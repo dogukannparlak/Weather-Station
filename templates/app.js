@@ -23,7 +23,7 @@ async function loadLang(lang) {
 function setupMenu() {
   const btn = $('menu-btn'), menu = $('menu');
   const set = (open) => { menu.hidden = !open; btn.setAttribute('aria-expanded', String(open)); if (T) btn.setAttribute('aria-label', open ? T.menuClose : T.menuOpen); };
-  btn.addEventListener('click', (e) => { e.stopPropagation(); set(menu.hidden); if (!menu.hidden) menu.querySelector('a').focus(); });
+  btn.addEventListener('click', (e) => { e.stopPropagation(); menu.style.top = (document.querySelector('.header').getBoundingClientRect().bottom + 8) + 'px'; set(menu.hidden); if (!menu.hidden) menu.querySelector('a').focus(); });
   document.addEventListener('click', (e) => { if (!menu.hidden && !menu.contains(e.target)) set(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
 }
@@ -50,9 +50,7 @@ function setupControls() {
   syncThemeIcon();
 }
 
-function syncThemeIcon() {
-  $('theme-btn').textContent = document.documentElement.dataset.theme === 'dark' ? '☀︎' : '☾';
-}
+function syncThemeIcon() {} // ikon CSS ile (data-theme)
 
 const num = (v) => (v === null || v === undefined || v === '' ? null : Number(v));
 const fmt = (v) => (v === null || Number.isNaN(v) ? '--' : v.toLocaleString(document.documentElement.lang === 'tr' ? 'tr-TR' : 'en-US', { maximumFractionDigits: 2 }));
