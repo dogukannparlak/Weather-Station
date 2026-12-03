@@ -1,3 +1,4 @@
+import os
 from flask import Flask, render_template, send_from_directory, abort
 import time
 import board
@@ -77,9 +78,20 @@ def home():
 # Statik yayinda bu dosyalar templates/ klasorunden sunulur; Flask ile calisirken de ayni yerden verilir
 @app.route('/<name>')
 def static_root_files(name):
-    if name not in ('robots.txt', 'sitemap.xml', 'llms.txt', 'ga.js'):
+    if name not in ('robots.txt', 'sitemap.xml', 'llms.txt', 'ga.js', 'style.css', 'app.js', 'theme-init.js'):
         abort(404)
     return send_from_directory(app.template_folder, name)
+
+# --- Arayuz dosyalari: yazi tipi (fonts/) ve dil dosyalari (i18n/) ---
+@app.route('/fonts/<name>')
+def font_files(name):
+    return send_from_directory(os.path.join(app.template_folder, 'fonts'), name)
+
+@app.route('/i18n/<name>')
+def i18n_files(name):
+    if name not in ('tr.json', 'en.json'):
+        abort(404)
+    return send_from_directory(os.path.join(app.template_folder, 'i18n'), name)
 
 # --- Hava Durumu API (/api/weather) ---
 # Hava durumu verilerini saglayan API

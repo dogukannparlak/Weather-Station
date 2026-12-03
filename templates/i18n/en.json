@@ -1,0 +1,20 @@
+{
+  "title": "Weather Station Dashboard",
+  "temperature": "Temperature",
+  "pressure": "Pressure",
+  "altitude": "Altitude",
+  "humidity": "Humidity",
+  "windSpeed": "Wind speed",
+  "windDirection": "Wind direction",
+  "rainStatus": "Rain status",
+  "rain": "Rain",
+  "noRain": "No rain",
+  "lastUpdate": "Last update",
+  "themeLabel": "Toggle theme",
+  "langLabel": "Türkçeye geç",
+  "langShort": "TR",
+  "footer": "Personal Raspberry Pi weather station: DHT22 (temperature, humidity), BMP280 (pressure, altitude), ADS1115 with anemometer and wind vane (wind), rain sensor. The dashboard refreshes every 5 seconds from <code>/api/weather</code>; this page needs JavaScript.",
+  "source": "Source code",
+  "by": "by",
+  "dirs": { "North": "North", "South": "South", "East": "East", "West": "West" }
+}

@@ -212,7 +212,12 @@ If a sensor read fails, its field is returned as `null`.
 Weather-Station/
 ├── app.py                              # Flask app & sensor logic
 ├── templates/
-│   └── index.html                      # Dashboard UI
+│   ├── index.html                      # Dashboard UI (markup only)
+│   ├── style.css                       # Design tokens + styles (flat, no gradients, light/dark)
+│   ├── app.js                          # Data fetch, theme toggle, TR/EN switch
+│   ├── theme-init.js                   # Applies saved/system theme and language before first paint
+│   ├── i18n/tr.json, i18n/en.json      # Interface texts (default: Turkish)
+│   └── fonts/                          # Self-hosted Inter (latin + latin-ext), shared by all dogukanparlak.com sites
 ├── requirements.txt                    # Python dependencies
 ├── LICENSE                             # MIT license
 ├── CONTRIBUTING.md                     # Contribution guide
